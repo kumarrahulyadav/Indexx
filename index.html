@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ranjeet Kumar | CAE Engineer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg-deep:#070a0f;--bg-surface:#0d1117;--bg-card:#111827;--bg-card-alt:#151e2d;--border:#1e2d45;--border-glow:#0ea5e940;--blue:#0ea5e9;--blue-light:#38bdf8;--blue-dim:#0369a1;--orange:#f97316;--orange-light:#fb923c;--orange-dim:#c2410c;--text-primary:#f0f4f8;--text-secondary:#94a3b8;--text-muted:#4a6080;--radius-sm:6px;--radius-md:12px;--radius-lg:20px;--shadow-card:0 4px 32px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.04);--shadow-glow:0 0 40px rgba(14,165,233,0.15);--transition:all 0.35s cubic-bezier(0.4,0,0.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-deep);color:var(--text-primary);font-size:16px;line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;font-weight:700;line-height:1.15}
+.accent{color:var(--blue)}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0;position:relative}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;background:rgba(7,10,15,0);backdrop-filter:blur(0px);transition:background .4s ease,backdrop-filter .4s ease,padding .4s ease,border-bottom .4s ease;border-bottom:1px solid transparent}
+.navbar.scrolled{background:rgba(7,10,15,0.92);backdrop-filter:blur(16px);padding:12px 0;border-bottom:1px solid var(--border)}
+.nav-container{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-0.5px;color:var(--text-primary)}
+.logo-bracket{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-link{font-size:.88rem;font-weight:500;letter-spacing:.02em;color:var(--text-secondary);transition:color .25s ease;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blue);transition:width .3s ease}
+.nav-link:hover{color:var(--text-primary)}
+.nav-link:hover::after{width:100%}
+.nav-cta{padding:8px 20px;background:var(--blue);color:#fff!important;border-radius:var(--radius-sm);font-weight:600;transition:background .25s ease,transform .25s ease}
+.nav-cta::after{display:none}
+.nav-cta:hover{background:var(--blue-light);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text-primary);border-radius:2px;transition:var(--transition)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:140px 80px 80px;max-width:1280px;margin:0 auto;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.3;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-orbs{position:absolute;inset:0;z-index:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.orb-1{width:400px;height:400px;background:var(--blue);top:-100px;right:100px;animation:float1 8s ease-in-out infinite}
+.orb-2{width:300px;height:300px;background:var(--orange);bottom:-50px;right:200px;animation:float2 10s ease-in-out infinite;opacity:.2}
+.orb-3{width:200px;height:200px;background:var(--blue-light);top:50%;left:-50px;animation:float3 12s ease-in-out infinite;opacity:.2}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes float3{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,25px)}}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.3);border-radius:100px;font-size:.82rem;font-weight:500;color:var(--blue-light);margin-bottom:24px}
+.badge-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;animation:pulse-dot 1.5s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-title{font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:800;line-height:1.1;letter-spacing:-1.5px;color:var(--text-primary);margin-bottom:20px}
+.hero-accent{background:linear-gradient(135deg,var(--blue) 0%,var(--orange) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);margin-bottom:36px;line-height:1.8}
+.hero-spec{font-size:.9rem;letter-spacing:.08em;color:var(--text-muted);font-weight:500}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:var(--blue);color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;border-radius:var(--radius-sm);border:1px solid transparent;cursor:pointer;transition:var(--transition);letter-spacing:.02em}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(14,165,233,.4)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:transparent;color:var(--text-primary);font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer;transition:var(--transition)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn-full{width:100%;justify-content:center}
+.btn-arrow{transition:transform .3s ease}
+.btn-primary:hover .btn-arrow{transform:translateX(4px)}
+.hero-stats{display:flex;align-items:center;gap:32px}
+.stat{text-align:center}
+.stat-num{display:block;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--blue);line-height:1}
+.stat-label{font-size:.78rem;color:var(--text-muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-top:4px;display:block}
+.stat-divider{width:1px;height:40px;background:var(--border)}
+.hero-visual{position:relative;z-index:1;display:flex;justify-content:center}
+.mesh-container{position:relative;width:420px;height:420px;display:flex;align-items:center;justify-content:center}
+.mesh-svg{width:100%;height:100%;animation:rotate-slow 20s linear infinite;filter:drop-shadow(0 0 20px rgba(14,165,233,.3))}
+@keyframes rotate-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pulse-ring{animation:pulse-ring 3s ease-out infinite}
+.pulse-ring-2{animation:pulse-ring 3s ease-out infinite 1s}
+@keyframes pulse-ring{0%{opacity:.3}100%{opacity:0}}
+.mesh-label{position:absolute;bottom:20px;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);padding:4px 12px;background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.2);border-radius:100px}
+.hero-scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);animation:scroll-bounce 2s ease-in-out infinite}
+.scroll-arrow{width:18px;height:18px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:rotate(45deg)}
+@keyframes scroll-bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* SECTION COMMON */
+.section-tag{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.section-title{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:16px;color:var(--text-primary)}
+.section-sub{font-size:1rem;color:var(--text-secondary);margin-bottom:56px;max-width:560px}
+
+/* ABOUT */
+.about-section{background:var(--bg-surface)}
+.about-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(14,165,233,.06),transparent)}
+.about-grid{display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:center}
+.about-summary{font-size:1.05rem;line-height:1.8;color:var(--text-secondary);margin-bottom:32px}
+.about-meta{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.meta-item{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--text-secondary)}
+.meta-item a{color:var(--blue-light);transition:color .2s}
+.meta-item a:hover{color:var(--blue)}
+.meta-icon{font-size:1rem;width:20px}
+.about-actions{display:flex;gap:14px;flex-wrap:wrap}
+.profile-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px 32px;text-align:center;box-shadow:var(--shadow-card);position:relative;overflow:hidden}
+.profile-card-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 0%,rgba(14,165,233,.1),transparent 60%)}
+.profile-avatar{position:relative;margin:0 auto 24px;width:100px;z-index:1}
+.avatar-placeholder{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--blue-dim),var(--orange-dim));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff}
+.avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;background:linear-gradient(135deg,var(--blue),var(--orange)) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;animation:spin-ring 4s linear infinite}
+@keyframes spin-ring{to{transform:rotate(360deg)}}
+.profile-info{position:relative;z-index:1}
+.profile-info h3{font-size:1.3rem;margin-bottom:6px}
+.profile-info p{font-size:.88rem;color:var(--blue-light);margin-bottom:20px}
+.profile-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tag{padding:4px 12px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.25);border-radius:100px;font-size:.75rem;font-weight:600;color:var(--blue-light)}
+
+/* SKILLS */
+.skills-section{position:relative}
+.skills-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 50%,rgba(249,115,22,.05),transparent)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-bottom:48px;position:relative;z-index:1}
+.skill-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;transition:var(--transition);position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--orange));opacity:0;transition:opacity .3s ease}
+.skill-card:hover{border-color:var(--border-glow);transform:translateY(-4px);box-shadow:var(--shadow-glow)}
+.skill-card:hover::before{opacity:1}
+.skill-card-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.skill-icon{font-size:1.5rem}
+.skill-category{font-size:1rem;font-weight:700;color:var(--text-primary)}
+.skill-tags{display:flex;gap:8px;flex-wrap:wrap}
+.skill-tag{padding:5px 12px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.8rem;color:var(--text-secondary);font-weight:500;transition:var(--transition);cursor:default}
+.skill-card:hover .skill-tag{border-color:rgba(14,165,233,.2);color:var(--text-primary)}
+.tools-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 28px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);position:relative;z-index:1}
+.tools-label{font-size:.82rem;font-weight:600;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase}
+.tool-pill{padding:6px 16px;background:linear-gradient(135deg,rgba(14,165,233,.15),rgba(249,115,22,.1));border:1px solid rgba(14,165,233,.3);border-radius:100px;font-size:.82rem;font-weight:600;color:var(--blue-light)}
+
+/* EXPERIENCE */
+.experience-section{background:var(--bg-surface)}
+.timeline{position:relative;padding-left:40px}
+.timeline-item{position:relative;margin-bottom:48px}
+.timeline-marker{position:absolute;left:-40px;top:8px;display:flex;flex-direction:column;align-items:center}
+.marker-dot{width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid var(--bg-surface);box-shadow:0 0 0 3px rgba(14,165,233,.3);flex-shrink:0}
+.marker-line{width:2px;height:calc(100% + 48px);background:linear-gradient(to bottom,var(--blue),transparent);margin-top:6px}
+.timeline-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px;transition:var(--transition)}
+.timeline-card:hover{border-color:var(--border-glow);box-shadow:var(--shadow-glow)}
+.timeline-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;gap:16px}
+.timeline-role{font-size:1.25rem;margin-bottom:6px;color:var(--text-primary)}
+.timeline-company{font-size:.9rem;color:var(--text-secondary)}
+.company-name{color:var(--blue-light);font-weight:600}
+.company-sep{margin:0 8px;color:var(--text-muted)}
+.duration-badge{padding:6px 14px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);border-radius:100px;font-size:.8rem;font-weight:600;color:var(--orange-light);white-space:nowrap;flex-shrink:0}
+.timeline-responsibilities{display:flex;flex-direction:column;gap:12px}
+.timeline-responsibilities li{display:flex;gap:12px;font-size:.93rem;color:var(--text-secondary);line-height:1.6}
+.resp-bullet{color:var(--blue);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* PROJECTS */
+.projects-section{position:relative}
+.projects-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 80% 20%,rgba(14,165,233,.06),transparent)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;position:relative;z-index:1}
+.project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;transition:var(--transition);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:24px}
+.project-card::after{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 80% 0%,rgba(14,165,233,.05),transparent 60%);pointer-events:none}
+.project-card:hover{border-color:rgba(14,165,233,.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px rgba(14,165,233,.1)}
+.project-card[data-index="1"]:hover{border-color:rgba(249,115,22,.4);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px rgba(249,115,22,.1)}
+.project-card[data-index="1"]::after{background:radial-gradient(circle at 80% 0%,rgba(249,115,22,.05),transparent 60%)}
+.project-card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.project-number{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:rgba(255,255,255,.04);line-height:1}
+.project-tag-badge{padding:4px 12px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.25);border-radius:100px;font-size:.73rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-light)}
+.project-card[data-index="1"] .project-tag-badge{background:rgba(249,115,22,.1);border-color:rgba(249,115,22,.25);color:var(--orange-light)}
+.project-card[data-index="2"] .project-tag-badge{background:rgba(100,200,100,.1);border-color:rgba(100,200,100,.25);color:#86efac}
+.project-icon-title{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.project-icon{font-size:2rem}
+.project-title{font-size:1.15rem;font-weight:700;color:var(--text-primary);line-height:1.3}
+.project-section{position:relative;z-index:1}
+.proj-section-label{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+.proj-label-icon{font-size:.9rem}
+.project-problem,.project-approach{font-size:.88rem;line-height:1.7;color:var(--text-secondary)}
+.project-tools{display:flex;gap:8px;flex-wrap:wrap}
+.project-tool{padding:4px 10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.77rem;font-weight:600;color:var(--text-secondary)}
+.project-results{display:flex;flex-direction:column;gap:8px}
+.result-item{display:flex;gap:10px;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
+.result-check{color:#22c55e;font-weight:700;flex-shrink:0}
+
+/* EDUCATION */
+.edu-section{background:var(--bg-surface)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.edu-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;display:flex;gap:24px;align-items:flex-start;transition:var(--transition)}
+.edu-card:hover{border-color:var(--border-glow);box-shadow:var(--shadow-glow)}
+.edu-card-icon{font-size:2.5rem;flex-shrink:0}
+.edu-card-type{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.edu-degree{font-size:1.2rem;margin:6px 0;color:var(--text-primary)}
+.edu-institution{font-size:1rem;color:var(--blue-light);font-weight:600}
+.edu-location{font-size:.88rem;color:var(--text-muted);margin-top:4px}
+.edu-period{display:inline-block;margin-top:16px;padding:4px 12px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);border-radius:100px;font-size:.8rem;color:var(--orange-light);font-weight:600}
+.certs-block{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px}
+.certs-title{font-size:1.1rem;margin-bottom:24px;color:var(--text-primary)}
+.certs-list{display:flex;flex-direction:column;gap:16px}
+.cert-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:var(--radius-sm);transition:var(--transition)}
+.cert-item:hover{border-color:rgba(14,165,233,.3);background:rgba(14,165,233,.04)}
+.cert-icon{font-size:1.4rem}
+.cert-info{display:flex;flex-direction:column}
+.cert-name{font-size:.88rem;font-weight:600;color:var(--text-primary)}
+.cert-issuer{font-size:.78rem;color:var(--text-muted);margin-top:2px}
+
+/* CONTACT */
+.contact-section{position:relative}
+.contact-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 50% 100%,rgba(14,165,233,.06),transparent)}
+.contact-grid{display:grid;grid-template-columns:380px 1fr;gap:40px;position:relative;z-index:1}
+.contact-info-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;height:fit-content}
+.contact-info-card h3{font-size:1.1rem;margin-bottom:28px}
+.contact-items{display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;align-items:center;gap:16px;padding:14px 16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:var(--radius-sm);transition:var(--transition)}
+a.contact-item:hover{border-color:rgba(14,165,233,.3);background:rgba(14,165,233,.05)}
+.contact-item-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(14,165,233,.1);border-radius:var(--radius-sm);font-size:1rem;flex-shrink:0;font-weight:700;color:var(--blue)}
+.contact-item-label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
+.contact-item-value{font-size:.88rem;color:var(--text-primary);font-weight:500}
+.contact-form-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px}
+.contact-form{display:flex;flex-direction:column;gap:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-size:.82rem;font-weight:600;color:var(--text-secondary);letter-spacing:.03em}
+.form-group input,.form-group textarea{background:var(--bg-deep);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 16px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:.93rem;outline:none;transition:border-color .25s ease;resize:vertical}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,233,.1)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-muted)}
+
+/* FOOTER */
+.footer{background:var(--bg-surface);border-top:1px solid var(--border);padding:48px 24px}
+.footer-inner{text-align:center}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:12px}
+.footer-text{font-size:.88rem;color:var(--text-muted);margin-bottom:8px;font-style:italic}
+.footer-copy{font-size:.78rem;color:var(--text-muted)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hero{grid-template-columns:1fr;padding:120px 40px 60px;text-align:center}.hero-visual{display:none}.hero-stats{justify-content:center}.hero-actions{justify-content:center}.about-grid{grid-template-columns:1fr;gap:48px}.about-visual{display:flex;justify-content:center}.profile-card{max-width:360px;width:100%}.edu-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.section{padding:72px 0}.hero{padding:110px 20px 48px;gap:32px}.hero-stats{gap:20px;flex-wrap:wrap;justify-content:center}.nav-links{display:none;flex-direction:column;gap:0;position:fixed;top:0;right:0;bottom:0;width:260px;background:var(--bg-card);border-left:1px solid var(--border);padding:80px 32px 32px;z-index:999;transform:translateX(100%);transition:transform .35s ease}.nav-links.open{display:flex;transform:translateX(0)}.nav-link{padding:12px 0;font-size:1rem;border-bottom:1px solid var(--border)}.hamburger{display:flex;z-index:1001;position:relative}.projects-grid{grid-template-columns:1fr}.timeline{padding-left:24px}.timeline-header{flex-direction:column;gap:12px}.form-row{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}.hero-title{font-size:2rem}.section-title{font-size:1.8rem}}
+@media(max-width:480px){.hero{padding:100px 16px 40px}.container{padding:0 16px}.about-actions{flex-direction:column}.hero-actions{flex-direction:column;align-items:center}.btn-primary,.btn-outline{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo"><span class="logo-bracket">&lt;</span>RK<span class="logo-bracket">/&gt;</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#contact" class="nav-link nav-cta">Hire Me</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal"><span class="badge-dot"></span>Available for opportunities</div>
+    <h1 class="hero-title reveal reveal-delay-1">Engineering Safer &amp;<br/><span class="hero-accent">Smarter Designs</span><br/>Through Simulation</h1>
+    <p class="hero-sub reveal reveal-delay-2">Ranjeet Kumar &nbsp;·&nbsp; CAE Engineer<br/><span class="hero-spec">FEA &nbsp;|&nbsp; Crash Analysis &nbsp;|&nbsp; Structural Simulation</span></p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div class="stat"><span class="stat-num">2+</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Projects Delivered</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">CAE Tools Mastered</span></div>
+    </div>
+  </div>
+  <div class="hero-visual reveal reveal-delay-2">
+    <div class="mesh-container">
+      <svg class="mesh-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="meshGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#f97316;stop-opacity:0.6"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="2" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="200" cy="40" r="5" fill="#0ea5e9" filter="url(#glow)" opacity="0.9"/><circle cx="340" cy="120" r="5" fill="#0ea5e9" filter="url(#glow)" opacity="0.9"/><circle cx="340" cy="280" r="5" fill="#f97316" filter="url(#glow)" opacity="0.9"/><circle cx="200" cy="360" r="5" fill="#f97316" filter="url(#glow)" opacity="0.9"/><circle cx="60" cy="280" r="5" fill="#0ea5e9" filter="url(#glow)" opacity="0.9"/><circle cx="60" cy="120" r="5" fill="#0ea5e9" filter="url(#glow)" opacity="0.9"/>
+        <circle cx="200" cy="100" r="4" fill="#38bdf8" opacity="0.8"/><circle cx="287" cy="150" r="4" fill="#38bdf8" opacity="0.8"/><circle cx="287" cy="250" r="4" fill="#fb923c" opacity="0.8"/><circle cx="200" cy="300" r="4" fill="#fb923c" opacity="0.8"/><circle cx="113" cy="250" r="4" fill="#38bdf8" opacity="0.8"/><circle cx="113" cy="150" r="4" fill="#38bdf8" opacity="0.8"/>
+        <circle cx="200" cy="160" r="4" fill="#7dd3fc" opacity="0.7"/><circle cx="252" cy="190" r="4" fill="#7dd3fc" opacity="0.7"/><circle cx="252" cy="250" r="4" fill="#fdba74" opacity="0.7"/><circle cx="200" cy="280" r="4" fill="#fdba74" opacity="0.7"/><circle cx="148" cy="250" r="4" fill="#7dd3fc" opacity="0.7"/><circle cx="148" cy="190" r="4" fill="#7dd3fc" opacity="0.7"/>
+        <circle cx="200" cy="200" r="8" fill="url(#meshGrad)" filter="url(#glow)"/>
+        <line x1="200" y1="40" x2="340" y2="120" stroke="#0ea5e9" stroke-width="1.5" opacity="0.5"/><line x1="340" y1="120" x2="340" y2="280" stroke="#0ea5e9" stroke-width="1.5" opacity="0.5"/><line x1="340" y1="280" x2="200" y2="360" stroke="#f97316" stroke-width="1.5" opacity="0.5"/><line x1="200" y1="360" x2="60" y2="280" stroke="#f97316" stroke-width="1.5" opacity="0.5"/><line x1="60" y1="280" x2="60" y2="120" stroke="#0ea5e9" stroke-width="1.5" opacity="0.5"/><line x1="60" y1="120" x2="200" y2="40" stroke="#0ea5e9" stroke-width="1.5" opacity="0.5"/>
+        <line x1="200" y1="100" x2="287" y2="150" stroke="#38bdf8" stroke-width="1" opacity="0.45"/><line x1="287" y1="150" x2="287" y2="250" stroke="#38bdf8" stroke-width="1" opacity="0.45"/><line x1="287" y1="250" x2="200" y2="300" stroke="#fb923c" stroke-width="1" opacity="0.45"/><line x1="200" y1="300" x2="113" y2="250" stroke="#fb923c" stroke-width="1" opacity="0.45"/><line x1="113" y1="250" x2="113" y2="150" stroke="#38bdf8" stroke-width="1" opacity="0.45"/><line x1="113" y1="150" x2="200" y2="100" stroke="#38bdf8" stroke-width="1" opacity="0.45"/>
+        <line x1="200" y1="160" x2="252" y2="190" stroke="#7dd3fc" stroke-width="1" opacity="0.5"/><line x1="252" y1="190" x2="252" y2="250" stroke="#7dd3fc" stroke-width="1" opacity="0.5"/><line x1="252" y1="250" x2="200" y2="280" stroke="#fdba74" stroke-width="1" opacity="0.5"/><line x1="200" y1="280" x2="148" y2="250" stroke="#fdba74" stroke-width="1" opacity="0.5"/><line x1="148" y1="250" x2="148" y2="190" stroke="#7dd3fc" stroke-width="1" opacity="0.5"/><line x1="148" y1="190" x2="200" y2="160" stroke="#7dd3fc" stroke-width="1" opacity="0.5"/>
+        <line x1="200" y1="160" x2="200" y2="200" stroke="url(#meshGrad)" stroke-width="1.5" opacity="0.6"/><line x1="252" y1="190" x2="200" y2="200" stroke="url(#meshGrad)" stroke-width="1.5" opacity="0.6"/><line x1="252" y1="250" x2="200" y2="200" stroke="url(#meshGrad)" stroke-width="1.5" opacity="0.6"/><line x1="200" y1="280" x2="200" y2="200" stroke="url(#meshGrad)" stroke-width="1.5" opacity="0.6"/><line x1="148" y1="250" x2="200" y2="200" stroke="url(#meshGrad)" stroke-width="1.5" opacity="0.6"/><line x1="148" y1="190" x2="200" y2="200" stroke="url(#meshGrad)" stroke-width="1.5" opacity="0.6"/>
+        <circle cx="200" cy="200" r="40" stroke="#0ea5e9" stroke-width="1" fill="none" opacity="0.3" class="pulse-ring"/>
+        <circle cx="200" cy="200" r="80" stroke="#0ea5e9" stroke-width="0.5" fill="none" opacity="0.15" class="pulse-ring-2"/>
+      </svg>
+      <div class="mesh-label">FE Mesh Model</div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><span>Scroll to explore</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="section-tag reveal">// about me</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2 class="section-title">Turning Engineering<br/><span class="accent">Challenges</span> into Solutions</h2>
+        <p class="about-summary">A results-driven CAE Engineer with 2+ years of hands-on experience in Finite Element Analysis, crashworthiness simulation, and structural analysis. Specializing in automotive applications, I leverage industry-leading tools like LS-DYNA, ANSYS, and HyperMesh to deliver high-fidelity simulations that optimize vehicle safety and performance. My analytical mindset and engineering acumen enable me to identify design weaknesses early in the development cycle, reducing costly physical prototyping. Passionate about engineering safer, lighter, and smarter products through the power of simulation-driven design.</p>
+        <div class="about-meta">
+          <div class="meta-item"><span class="meta-icon">📍</span><span>Gurgaon, Haryana, India</span></div>
+          <div class="meta-item"><span class="meta-icon">📧</span><a href="mailto:ranjeet@gmail.com">ranjeet@gmail.com</a></div>
+          <div class="meta-item"><span class="meta-icon">📞</span><a href="tel:+918709220422">+91 8709220422</a></div>
+        </div>
+        <div class="about-actions">
+          <a href="#" class="btn-primary"><span>⬇</span> Download Resume</a>
+          <a href="https://linkedin.com/in/ranjeetkumar" target="_blank" class="btn-outline" style="border-color:#0077b5;color:#0077b5"><span>in</span> LinkedIn</a>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-delay-1">
+        <div class="profile-card">
+          <div class="profile-avatar"><div class="avatar-placeholder">RK</div><div class="avatar-ring"></div></div>
+          <div class="profile-info">
+            <h3>Ranjeet Kumar</h3>
+            <p>CAE Engineer</p>
+            <div class="profile-tags"><span class="tag">FEA Expert</span><span class="tag">Crash Simulation</span><span class="tag">NVH</span></div>
+          </div>
+          <div class="profile-card-bg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+  <div class="container">
+    <div class="section-tag reveal">// skills & expertise</div>
+    <h2 class="section-title reveal">Technical <span class="accent">Arsenal</span></h2>
+    <p class="section-sub reveal">Precision tools for precision engineering.</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><div class="skill-card-header"><span class="skill-icon">⚙️</span><h3 class="skill-category">CAE Tools</h3></div><div class="skill-tags"><span class="skill-tag">ANSYS</span><span class="skill-tag">HyperMesh</span><span class="skill-tag">Abaqus</span><span class="skill-tag">LS-DYNA</span><span class="skill-tag">ANSA</span></div></div>
+      <div class="skill-card reveal reveal-delay-1"><div class="skill-card-header"><span class="skill-icon">🔧</span><h3 class="skill-category">Technical Skills</h3></div><div class="skill-tags"><span class="skill-tag">FE Meshing</span><span class="skill-tag">Pre-processing</span><span class="skill-tag">Post-processing</span><span class="skill-tag">Model Setup</span><span class="skill-tag">Boundary Conditions</span><span class="skill-tag">Result Interpretation</span></div></div>
+      <div class="skill-card reveal reveal-delay-2"><div class="skill-card-header"><span class="skill-icon">🏗️</span><h3 class="skill-category">Engineering Domains</h3></div><div class="skill-tags"><span class="skill-tag">Crash Analysis</span><span class="skill-tag">NVH Analysis</span><span class="skill-tag">Durability</span><span class="skill-tag">Structural Analysis</span><span class="skill-tag">Fatigue Analysis</span></div></div>
+      <div class="skill-card reveal reveal-delay-3"><div class="skill-card-header"><span class="skill-icon">🧠</span><h3 class="skill-category">Soft Skills</h3></div><div class="skill-tags"><span class="skill-tag">Analytical Thinking</span><span class="skill-tag">Problem Solving</span><span class="skill-tag">Team Collaboration</span><span class="skill-tag">Technical Docs</span><span class="skill-tag">Cross-functional Comms</span></div></div>
+    </div>
+    <div class="tools-bar reveal">
+      <span class="tools-label">Core CAE Stack:</span>
+      <span class="tool-pill">LS-DYNA</span><span class="tool-pill">ANSYS</span><span class="tool-pill">HyperMesh</span><span class="tool-pill">Abaqus</span><span class="tool-pill">ANSA</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section experience-section" id="experience">
+  <div class="container">
+    <div class="section-tag reveal">// work experience</div>
+    <h2 class="section-title reveal">Professional <span class="accent">Journey</span></h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-marker"><div class="marker-dot"></div><div class="marker-line"></div></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-meta">
+              <h3 class="timeline-role">Senior CAE Engineer</h3>
+              <div class="timeline-company"><span class="company-name">Future Tech Design</span><span class="company-sep">·</span><span class="company-location">Gurgaon, Haryana</span></div>
+            </div>
+            <div class="timeline-duration"><span class="duration-badge">May 2024 – Present</span></div>
+          </div>
+          <ul class="timeline-responsibilities">
+            <li><span class="resp-bullet">→</span><span>Lead crash and structural simulations for automotive components using LS-DYNA and ANSYS, ensuring compliance with NCAP and FMVSS safety standards.</span></li>
+            <li><span class="resp-bullet">→</span><span>Develop and validate finite element models for full vehicle crash scenarios including frontal impact, side impact, and roof crush analysis.</span></li>
+            <li><span class="resp-bullet">→</span><span>Collaborate with design and R&D teams to implement geometry changes that improve crashworthiness while maintaining structural integrity.</span></li>
+            <li><span class="resp-bullet">→</span><span>Perform rigorous post-processing and interpretation of simulation results, delivering actionable insights that reduce physical prototype iterations by 30%.</span></li>
+            <li><span class="resp-bullet">→</span><span>Optimize automotive structural components to achieve a balance between safety, weight reduction, and cost efficiency using topology optimization techniques.</span></li>
+            <li><span class="resp-bullet">→</span><span>Present simulation findings and technical reports to cross-functional stakeholders including design, manufacturing, and project management teams.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects-section" id="projects">
+  <div class="container">
+    <div class="section-tag reveal">// featured projects</div>
+    <h2 class="section-title reveal">Simulation <span class="accent">Impact</span></h2>
+    <p class="section-sub reveal">Real-world engineering problems. Data-driven solutions.</p>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <article class="project-card reveal" data-index="0">
+        <div class="project-card-top"><div class="project-number">01</div><span class="project-tag-badge">Crash Analysis</span></div>
+        <div class="project-icon-title"><span class="project-icon">🚗</span><h3 class="project-title">Automotive Crash Simulation Analysis</h3></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">⚠</span> Problem Statement</h4><p class="project-problem">A leading automotive OEM required a detailed frontal crash analysis to evaluate occupant safety performance under 40% offset deformable barrier (ODB) conditions. The existing vehicle structure showed excessive cabin intrusion and high occupant deceleration values, failing to meet Euro NCAP standards.</p></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">🔧</span> Tools Used</h4><div class="project-tools"><span class="project-tool">LS-DYNA</span><span class="project-tool">HyperMesh</span><span class="project-tool">ANSA</span><span class="project-tool">Meta Post</span></div></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">⚙</span> Approach</h4><p class="project-approach">Built a high-fidelity full-vehicle FE model with over 2.5 million elements. Defined contact algorithms, material failure criteria, and energy absorbing behaviors. Ran multiple simulation iterations with progressive design modifications targeting front rails, bumper beam, and firewall reinforcements. Validated against physical sled test data.</p></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">📊</span> Key Results</h4><ul class="project-results"><li class="result-item"><span class="result-check">✓</span><span>Reduced peak impact force by ~15% through strategic front rail geometry modification</span></li><li class="result-item"><span class="result-check">✓</span><span>Decreased footwell intrusion by 22mm, meeting Euro NCAP limits</span></li><li class="result-item"><span class="result-check">✓</span><span>Improved occupant HIC score by 18%</span></li><li class="result-item"><span class="result-check">✓</span><span>Eliminated need for 2 physical crash prototypes, saving ~₹40 Lakhs</span></li></ul></div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card reveal reveal-delay-1" data-index="1">
+        <div class="project-card-top"><div class="project-number">02</div><span class="project-tag-badge">Structural FEA</span></div>
+        <div class="project-icon-title"><span class="project-icon">⚖️</span><h3 class="project-title">Lightweight Structural Optimization</h3></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">⚠</span> Problem Statement</h4><p class="project-problem">An automotive bracket assembly was identified as overengineered during a mass reduction initiative. The component needed redesigning to reduce weight while withstanding road load data (RLD) fatigue cycles and maintaining structural stiffness requirements under extreme loading conditions.</p></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">🔧</span> Tools Used</h4><div class="project-tools"><span class="project-tool">ANSYS Workbench</span><span class="project-tool">OptiStruct</span><span class="project-tool">HyperMesh</span><span class="project-tool">nCode</span></div></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">⚙</span> Approach</h4><p class="project-approach">Conducted baseline linear static and modal analysis to establish stiffness and natural frequency benchmarks. Applied topology optimization using OptiStruct to identify optimal material distribution. Performed fatigue life prediction using road load data spectra and validated the redesigned geometry through full FEA including stress, displacement, and safety factor analysis.</p></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">📊</span> Key Results</h4><ul class="project-results"><li class="result-item"><span class="result-check">✓</span><span>12% weight reduction (4.8kg → 4.2kg) with zero compromise on performance</span></li><li class="result-item"><span class="result-check">✓</span><span>Maintained safety factor above 2.5 under all critical load cases</span></li><li class="result-item"><span class="result-check">✓</span><span>Improved manufacturing cost-effectiveness via simplified stamping geometry</span></li><li class="result-item"><span class="result-check">✓</span><span>Extended predicted fatigue life from 120,000 to 145,000 load cycles</span></li></ul></div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card reveal reveal-delay-2" data-index="2">
+        <div class="project-card-top"><div class="project-number">03</div><span class="project-tag-badge">NVH Analysis</span></div>
+        <div class="project-icon-title"><span class="project-icon">🔊</span><h3 class="project-title">NVH Analysis of Engine Mount System</h3></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">⚠</span> Problem Statement</h4><p class="project-problem">Customers reported excessive cabin noise and vibration at specific engine RPM ranges (1800–2400 RPM) in a mid-size SUV platform. The engine mount system was suspected as the primary vibration transmission path, requiring comprehensive NVH characterization and optimization.</p></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">🔧</span> Tools Used</h4><div class="project-tools"><span class="project-tool">HyperMesh</span><span class="project-tool">Abaqus</span><span class="project-tool">OptiStruct</span><span class="project-tool">HyperGraph</span></div></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">⚙</span> Approach</h4><p class="project-approach">Developed a detailed FE model of the engine-mount-subframe assembly capturing rubber bushing nonlinearity. Performed frequency response analysis (FRA) and normal modes analysis to identify resonance frequencies. Used transfer path analysis (TPA) to quantify vibration transmission from powertrain to body. Iteratively optimized mount stiffness and damping to detune resonances away from the operating RPM range.</p></div>
+        <div class="project-section"><h4 class="proj-section-label"><span class="proj-label-icon">📊</span> Key Results</h4><ul class="project-results"><li class="result-item"><span class="result-check">✓</span><span>Reduced cabin noise levels by 4.2 dB(A) at the problematic RPM range</span></li><li class="result-item"><span class="result-check">✓</span><span>Shifted primary mount resonance from 48 Hz to 62 Hz, outside excitation range</span></li><li class="result-item"><span class="result-check">✓</span><span>Decreased steering wheel vibration amplitude by 35% at highway speeds</span></li><li class="result-item"><span class="result-check">✓</span><span>Enhanced overall ride comfort score by 0.8 points on NVH evaluation scale</span></li></ul></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section edu-section" id="education">
+  <div class="container">
+    <div class="section-tag reveal">// education & certifications</div>
+    <h2 class="section-title reveal">Academic <span class="accent">Foundation</span></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-card-icon">🎓</div>
+        <div class="edu-card-content">
+          <span class="edu-card-type">Degree</span>
+          <h3 class="edu-degree">B.Tech in Mechanical Engineering</h3>
+          <p class="edu-institution">Gandhi Engineering College</p>
+          <p class="edu-location">Bhubaneswar, Odisha</p>
+          <span class="edu-period">2020 – 2024</span>
+        </div>
+      </div>
+      <div class="certs-block reveal reveal-delay-1">
+        <h3 class="certs-title">Certifications & Training</h3>
+        <div class="certs-list">
+          <div class="cert-item"><span class="cert-icon">🏅</span><div class="cert-info"><span class="cert-name">ANSYS Structural Analysis Certification</span><span class="cert-issuer">ANSYS Inc.</span></div></div>
+          <div class="cert-item"><span class="cert-icon">🏅</span><div class="cert-info"><span class="cert-name">HyperMesh Advanced Meshing Training</span><span class="cert-issuer">Altair Engineering</span></div></div>
+          <div class="cert-item"><span class="cert-icon">🏅</span><div class="cert-info"><span class="cert-name">LS-DYNA Crash Simulation Workshop</span><span class="cert-issuer">LSTC / Ansys</span></div></div>
+          <div class="cert-item"><span class="cert-icon">🏅</span><div class="cert-info"><span class="cert-name">CAE Simulation & FEA Workshop</span><span class="cert-issuer">ARAI Academy</span></div></div>
+          <div class="cert-item"><span class="cert-icon">🏅</span><div class="cert-info"><span class="cert-name">Abaqus FEA Fundamentals</span><span class="cert-issuer">Dassault Systèmes</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-tag reveal">// let's connect</div>
+    <h2 class="section-title reveal">Ready to <span class="accent">Collaborate?</span></h2>
+    <p class="section-sub reveal">Have a simulation challenge or want to discuss a project opportunity? Let's talk engineering.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <div class="contact-items">
+            <a href="mailto:ranjeet@gmail.com" class="contact-item"><span class="contact-item-icon">✉</span><div><span class="contact-item-label">Email</span><span class="contact-item-value">ranjeet@gmail.com</span></div></a>
+            <a href="tel:+918709220422" class="contact-item"><span class="contact-item-icon">📱</span><div><span class="contact-item-label">Phone</span><span class="contact-item-value">+91 8709220422</span></div></a>
+            <div class="contact-item"><span class="contact-item-icon">📍</span><div><span class="contact-item-label">Location</span><span class="contact-item-value">Gurgaon, Haryana, India</span></div></div>
+            <a href="https://linkedin.com/in/ranjeetkumar" target="_blank" class="contact-item"><span class="contact-item-icon" style="font-size:.85rem;font-weight:800">in</span><div><span class="contact-item-label">LinkedIn</span><span class="contact-item-value">Connect with me</span></div></a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-1">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" required/></div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" required/></div>
+          </div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="Project discussion / Job opportunity" required/></div>
+          <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Describe your project or opportunity..." required></textarea></div>
+          <button type="submit" class="btn-primary btn-full"><span>Send Message</span><span class="btn-arrow">→</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-bracket">&lt;</span>RK<span class="logo-bracket">/&gt;</span></div>
+    <p class="footer-text">Engineered with precision. Designed for impact.</p>
+    <p class="footer-copy">© 2025 Ranjeet Kumar. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function(){
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, {passive:true});
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  if(hamburger && navLinks){
+    hamburger.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('.nav-link').forEach(function(link){ link.addEventListener('click', function(){ navLinks.classList.remove('open'); }); });
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      const id = this.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if(target){ e.preventDefault(); const top = target.getBoundingClientRect().top + window.pageYOffset - navbar.offsetHeight - 16; window.scrollTo({top, behavior:'smooth'}); }
+    });
+  });
+
+  // Project card tilt
+  document.querySelectorAll('.project-card').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      card.style.transform = `translateY(-6px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`;
+    });
+    card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+  });
+});
+
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#22c55e';
+  btn.disabled = true;
+  setTimeout(function(){ btn.innerHTML = '<span>Send Message</span><span class="btn-arrow">→</span>'; btn.style.background = ''; btn.disabled = false; }, 3000);
+}
+</script>
+</body>
+</html>
